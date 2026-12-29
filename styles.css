@@ -1399,28 +1399,11 @@ body.certificates-open {
 .recognition-card img {
   display: block;
   width: 100%;
-  height: auto;
+  height: clamp(300px, 32vw, 380px);
   min-height: 0;
   object-fit: contain;
   background: #060a1b;
   transition: transform 360ms ease, filter 360ms ease;
-}
-
-.recognition-award img {
-  aspect-ratio: 1200 / 630;
-}
-
-.recognition-leadership img {
-  aspect-ratio: 1 / 1;
-}
-
-@media (min-width: 681px) {
-  .recognition-leadership img {
-    flex: 1 1 auto;
-    min-height: 0;
-    aspect-ratio: auto;
-    object-fit: cover;
-  }
 }
 
 .recognition-card:hover img {
@@ -1428,6 +1411,7 @@ body.certificates-open {
 }
 
 .recognition-card figcaption {
+  flex: 1;
   padding: 18px;
   border-top: 1px solid var(--line);
   background: rgba(5, 8, 23, 0.72);
@@ -1455,6 +1439,29 @@ body.certificates-open {
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.5;
+}
+
+.recognition-link {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 14px;
+  border-bottom: 1px solid rgba(39, 230, 255, 0.48);
+  padding: 0 0 3px;
+  color: var(--cyan);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.recognition-link:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.recognition-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
 }
 
 .speaker-gallery-grid {
@@ -1949,6 +1956,10 @@ body.certificates-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .recognition-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+  }
+
   .speaker-shot-feature,
   .speaker-shot-tall {
     grid-column: span 1;
@@ -2034,6 +2045,7 @@ body.certificates-open {
 
   .recognition-card img {
     min-height: 0;
+    height: min(100vw, 380px);
   }
 
   .speaker-shot,
