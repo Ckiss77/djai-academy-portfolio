@@ -222,12 +222,82 @@ if (cvDownloadButton) {
 const awardDialog = document.getElementById("cio75-award-dialog");
 const awardDialogTrigger = document.querySelector("[data-award-dialog-open]");
 const awardDialogClose = awardDialog?.querySelector("[data-award-dialog-close]");
+const awardTrack = awardDialog?.querySelector("[data-award-track]");
+const awardSlides = awardTrack ? Array.from(awardTrack.querySelectorAll(".award-slide")) : [];
+const awardDots = Array.from(document.querySelectorAll("[data-award-index]"));
+const awardCount = awardDialog?.querySelector("[data-award-count]");
+let activeAwardIndex = 0;
+let awardScrollFrame = 0;
 
-awardDialogTrigger?.addEventListener("click", () => awardDialog?.showModal());
-awardDialogClose?.addEventListener("click", () => awardDialog?.close());
-awardDialog?.addEventListener("click", (event) => {
-  if (event.target === awardDialog) awardDialog.close();
-});
+if (awardDialog && awardDialogTrigger && awardTrack && awardSlides.length) {
+  function updateAwardState(index) {
+    activeAwardIndex = index;
+    awardSlides.forEach((slide, slideIndex) => {
+      slide.setAttribute("aria-label", `${slideIndex + 1} of ${awardSlides.length}`);
+    });
+    awardDots.forEach((dot, dotIndex) => {
+      const isActive = dotIndex === activeAwardIndex;
+      dot.classList.toggle("is-active", isActive);
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    if (awardCount) {
+      const current = String(activeAwardIndex + 1).padStart(2, "0");
+      const total = String(awardSlides.length).padStart(2, "0");
+      awardCount.textContent = `${current} / ${total}`;
+    }
+  }
+
+  function showAward(index, behavior = "smooth") {
+    const validIndex = Number.isInteger(index) ? index : 0;
+    const nextIndex = (validIndex + awardSlides.length) % awardSlides.length;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nextSlide = awardSlides[nextIndex];
+    awardTrack.scrollTo({
+      left: nextSlide.getBoundingClientRect().left - awardTrack.getBoundingClientRect().left + awardTrack.scrollLeft,
+      behavior: reducedMotion ? "auto" : behavior,
+    });
+    updateAwardState(nextIndex);
+  }
+
+  awardDialogTrigger.addEventListener("click", () => {
+    awardDialog.showModal();
+    awardDialogClose?.focus({ preventScroll: true });
+    requestAnimationFrame(() => showAward(0, "auto"));
+  });
+  awardDialogClose?.addEventListener("click", () => awardDialog.close());
+  awardDialog.addEventListener("click", (event) => {
+    if (event.target === awardDialog) awardDialog.close();
+  });
+
+  awardDialog.querySelector("[data-award-prev]")?.addEventListener("click", () => showAward(activeAwardIndex - 1));
+  awardDialog.querySelector("[data-award-next]")?.addEventListener("click", () => showAward(activeAwardIndex + 1));
+  awardDots.forEach((dot) => {
+    dot.addEventListener("click", () => showAward(Number(dot.dataset.awardIndex)));
+  });
+
+  awardTrack.addEventListener("scroll", () => {
+    if (awardScrollFrame) cancelAnimationFrame(awardScrollFrame);
+    awardScrollFrame = requestAnimationFrame(() => {
+      if (!awardTrack.clientWidth) return;
+      const index = Math.round(awardTrack.scrollLeft / awardTrack.clientWidth);
+      const nextIndex = Math.max(0, Math.min(awardSlides.length - 1, index));
+      if (nextIndex !== activeAwardIndex) updateAwardState(nextIndex);
+    });
+  }, { passive: true });
+
+  awardTrack.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showAward(activeAwardIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showAward(activeAwardIndex + 1);
+    }
+  });
+
+  updateAwardState(0);
+}
 
 const certificateSection = document.getElementById("speaker-certificates");
 const certificateTrack = document.querySelector("[data-certificate-track]");

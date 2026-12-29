@@ -76,7 +76,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261229-award-popup2" />
+    <link rel="stylesheet" href="styles.css?v=20261229-awards-carousel4" />
   </head>
   <body>
     <canvas class="signal-canvas" id="signalCanvas" aria-hidden="true"></canvas>
@@ -143,37 +143,6 @@
           <h1 class="sr-only">Chatchai Suthapakti, ฉัตรชัย สุทธภักติ, AI Transformation Speaker and Digital Transformation Consultant</h1>
           <div class="hero-brand-lockup" aria-hidden="true">
             <img src="assets/djai-hero-lockup.png" alt="" />
-          </div>
-        </div>
-      </section>
-
-      <section class="particle-story" id="particleStory" aria-labelledby="particleStoryTitle">
-        <div class="particle-story__stage" id="particleStoryStage">
-          <canvas class="particle-story__canvas" id="particleCanvas" aria-hidden="true"></canvas>
-          <div class="particle-story__fallback" id="particleFallback" aria-hidden="true">
-            <img src="assets/djai-circle.png" alt="" />
-          </div>
-          <div class="particle-story__vignette" aria-hidden="true"></div>
-          <div class="particle-story__inner">
-            <div class="particle-story__copy">
-              <p class="eyebrow">DJAI Digital Experience</p>
-              <h2 id="particleStoryTitle">Ideas move.<br /><span>Worlds connect.</span></h2>
-              <p class="particle-story__intro">A living view of the ideas, tools, and connections shaping tomorrow's digital experiences.</p>
-              <div class="particle-story__chapter" aria-live="off">
-                <span class="particle-story__chapter-count" id="particleChapterCount">01 / 04</span>
-                <span class="particle-story__chapter-name" id="particleChapterName">Signal</span>
-                <span class="particle-story__chapter-note" id="particleChapterNote">A clear point of connection.</span>
-              </div>
-              <div class="particle-story__controls" id="particleControls" role="group" aria-label="Particle formations">
-                <button type="button" data-particle-step="0" aria-label="Show QR formation" aria-pressed="true">QR</button>
-                <button type="button" data-particle-step="1" aria-label="Show energy ring formation" aria-pressed="false">Energy</button>
-                <button type="button" data-particle-step="2" aria-label="Show globe formation" aria-pressed="false">Globe</button>
-                <button type="button" data-particle-step="3" aria-label="Show DJAI logo formation" aria-pressed="false">DJAI</button>
-              </div>
-              <div class="particle-story__progress" aria-hidden="true"><span id="particleProgressFill"></span></div>
-              <a class="particle-story__cta" href="#portfolio">Explore the portfolio <span aria-hidden="true">↗</span></a>
-            </div>
-            <span class="particle-story__signature" aria-hidden="true">THE BEGINNING OF INFINITE CREATION</span>
           </div>
         </div>
       </section>
@@ -483,9 +452,9 @@
               </div>
             </div>
             <div class="credential-grid">
-              <button class="award-trigger" type="button" data-award-dialog-open aria-haspopup="dialog" aria-controls="cio75-award-dialog">
+              <button class="award-trigger" type="button" data-award-dialog-open aria-haspopup="dialog" aria-controls="cio75-award-dialog" aria-label="View CIO75 ASEAN Awards 2021 and Maneemekhala Award 2026">
                 <span>Award</span>
-                <strong>CIO75 ASEAN Awards 2021</strong>
+                <strong>CIO75 ASEAN Awards 2021<br />Maneemekhala Award 2026</strong>
               </button>
               <div>
                 <span>Association</span>
@@ -603,16 +572,49 @@
         <div class="award-dialog-panel">
           <header class="award-dialog-header">
             <div>
-              <p class="eyebrow">Award</p>
-              <h2 id="cio75-award-title">CIO75 ASEAN Awards 2021</h2>
+              <p class="eyebrow">Awards</p>
+              <h2 id="cio75-award-title">Awards &amp; Recognition</h2>
             </div>
-            <button class="certificate-nav-button award-dialog-close" type="button" data-award-dialog-close aria-label="Close award image" title="Close">
+            <button class="certificate-nav-button award-dialog-close" type="button" data-award-dialog-close aria-label="Close awards" title="Close">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
               </svg>
             </button>
           </header>
-          <img class="award-dialog-image" src="assets/recognition/cio75-asean-award.jpg" alt="CIO75 ASEAN Award Winner 2021 recognition for Chatchai Suthapakti" width="1200" height="675" />
+          <div class="certificate-carousel award-carousel" role="region" aria-label="Awards" aria-roledescription="carousel">
+            <button class="certificate-nav-button" type="button" data-award-prev aria-label="Previous award" title="Previous award">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+              </svg>
+            </button>
+            <div class="certificate-track award-track" data-award-track tabindex="0" aria-label="Award slides">
+              <article class="certificate-slide award-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+                <div class="certificate-image-frame">
+                  <img src="assets/recognition/cio75-asean-award.jpg" alt="CIO75 ASEAN Award Winner 2021 recognition for Chatchai Suthapakti" width="1200" height="675" />
+                </div>
+                <h3>CIO75 ASEAN Awards 2021</h3>
+              </article>
+              <article class="certificate-slide award-slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+                <div class="certificate-image-frame">
+                  <img src="assets/recognition/manimekhala-award-2026.jpg" alt="Maneemekhala Award 2026 certificate of appointment for outstanding AI and Digital Transformation technology leadership, naming Chatchai Suthapakti" width="1022" height="1536" />
+                </div>
+                <h3>Maneemekhala Award 2026</h3>
+                <a class="award-announcement-link" href="https://www.facebook.com/share/p/1CnmwanDcS/" target="_blank" rel="noreferrer">View announcement</a>
+              </article>
+            </div>
+            <button class="certificate-nav-button" type="button" data-award-next aria-label="Next award" title="Next award">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+              </svg>
+            </button>
+          </div>
+          <footer class="certificate-modal-footer award-modal-footer">
+            <span class="certificate-count" data-award-count aria-live="polite">01 / 02</span>
+            <div class="certificate-dots" role="group" aria-label="Choose award">
+              <button class="certificate-dot is-active" type="button" data-award-index="0" aria-label="Show CIO75 ASEAN Awards 2021" aria-current="true"></button>
+              <button class="certificate-dot" type="button" data-award-index="1" aria-label="Show Maneemekhala Award 2026"></button>
+            </div>
+          </footer>
         </div>
       </dialog>
 
@@ -650,15 +652,6 @@
               <span>Leadership Role</span>
               <strong>TCIOA Chapter Vice President</strong>
               <p>Digital Transformation &amp; Digital Leadership</p>
-            </figcaption>
-          </figure>
-          <figure class="recognition-card recognition-manee" data-reveal>
-            <img src="assets/recognition/manimekhala-award-2026.jpg" alt="Maneemekhala Award 2026 certificate of appointment for outstanding AI and Digital Transformation technology leadership, naming Chatchai Suthapakti" width="1022" height="1536" loading="lazy" />
-            <figcaption>
-              <span>Industry Award 2026</span>
-              <strong>Maneemekhala Award 2026</strong>
-              <p>Appointed for outstanding technology leadership in AI &amp; Digital Transformation by the Thai Entertainment Reporters Association.</p>
-              <a class="recognition-link" href="https://www.facebook.com/share/p/1CnmwanDcS/" target="_blank" rel="noreferrer">View announcement</a>
             </figcaption>
           </figure>
         </div>
@@ -803,7 +796,6 @@
       <span>AI Adoption | Digital Transformation | Infinite Creation</span>
     </footer>
 
-    <script src="particle-stage.js" defer></script>
-    <script src="script.js?v=20261229-award-popup2"></script>
+    <script src="script.js?v=20261229-awards-carousel4"></script>
   </body>
 </html>
