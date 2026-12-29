@@ -1238,7 +1238,8 @@ h1 {
 .speaker-cert-btn:focus-visible,
 .certificate-nav-button:focus-visible,
 .certificate-dot:focus-visible,
-.certificate-track:focus-visible {
+.certificate-track:focus-visible,
+.award-trigger:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
@@ -1460,6 +1461,57 @@ body.certificates-open {
   box-shadow: 0 0 12px rgba(39, 230, 255, 0.5);
 }
 
+.award-dialog {
+  width: min(1120px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid rgba(39, 230, 255, 0.38);
+  border-radius: 8px;
+  padding: 0;
+  background: linear-gradient(145deg, rgba(18, 31, 55, 0.98), rgba(7, 14, 32, 0.98));
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.award-dialog::backdrop {
+  background: rgba(2, 7, 18, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.award-dialog-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.award-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.award-dialog-header .eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+}
+
+.award-dialog-header h2 {
+  margin: 0;
+  font-family: "Sora", "Noto Sans Thai", sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.award-dialog-image {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 132px);
+  object-fit: contain;
+  object-position: center;
+}
+
 .speaker-cv-btn.is-loading {
   opacity: 0.72;
   pointer-events: none;
@@ -1472,11 +1524,27 @@ body.certificates-open {
 }
 
 .credential-grid div,
+.credential-grid .award-trigger,
 .timeline-track div {
   border: 1px solid var(--line);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.045);
   padding: 16px;
+}
+
+.credential-grid .award-trigger {
+  appearance: none;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.credential-grid .award-trigger:hover {
+  transform: translateY(-1px);
+  border-color: rgba(39, 230, 255, 0.58);
+  background: rgba(39, 230, 255, 0.08);
 }
 
 .credential-grid span,

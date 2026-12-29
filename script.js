@@ -219,6 +219,16 @@ if (cvDownloadButton) {
   });
 }
 
+const awardDialog = document.getElementById("cio75-award-dialog");
+const awardDialogTrigger = document.querySelector("[data-award-dialog-open]");
+const awardDialogClose = awardDialog?.querySelector("[data-award-dialog-close]");
+
+awardDialogTrigger?.addEventListener("click", () => awardDialog?.showModal());
+awardDialogClose?.addEventListener("click", () => awardDialog?.close());
+awardDialog?.addEventListener("click", (event) => {
+  if (event.target === awardDialog) awardDialog.close();
+});
+
 const certificateSection = document.getElementById("speaker-certificates");
 const certificateTrack = document.querySelector("[data-certificate-track]");
 const certificateSlides = certificateTrack ? Array.from(certificateTrack.querySelectorAll(".certificate-slide")) : [];

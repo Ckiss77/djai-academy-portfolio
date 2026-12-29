@@ -483,10 +483,10 @@
               </div>
             </div>
             <div class="credential-grid">
-              <div>
+              <button class="award-trigger" type="button" data-award-dialog-open aria-haspopup="dialog" aria-controls="cio75-award-dialog">
                 <span>Award</span>
                 <strong>CIO75 ASEAN Awards 2021</strong>
-              </div>
+              </button>
               <div>
                 <span>Association</span>
                 <strong>Chapter Vice President, TCIOA</strong>
@@ -598,6 +598,23 @@
           </footer>
         </div>
       </section>
+
+      <dialog class="award-dialog" id="cio75-award-dialog" aria-labelledby="cio75-award-title">
+        <div class="award-dialog-panel">
+          <header class="award-dialog-header">
+            <div>
+              <p class="eyebrow">Award</p>
+              <h2 id="cio75-award-title">CIO75 ASEAN Awards 2021</h2>
+            </div>
+            <button class="certificate-nav-button award-dialog-close" type="button" data-award-dialog-close aria-label="Close award image" title="Close">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+              </svg>
+            </button>
+          </header>
+          <img class="award-dialog-image" src="assets/recognition/cio75-asean-award.jpg" alt="CIO75 ASEAN Award Winner 2021 recognition for Chatchai Suthapakti" width="1200" height="675" />
+        </div>
+      </dialog>
 
       <section class="section timeline" data-reveal>
         <div class="section-heading">
