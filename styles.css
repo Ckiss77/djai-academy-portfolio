@@ -1631,6 +1631,51 @@ body.certificates-open {
   aspect-ratio: 1 / 1;
 }
 
+.recognition-manee {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(240px, 0.82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+}
+
+.recognition-manee img {
+  width: 100%;
+  height: min(560px, 64vh);
+  object-fit: contain;
+  background: #080912;
+}
+
+.recognition-manee figcaption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+
+.recognition-link {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 18px;
+  border-bottom: 1px solid rgba(39, 230, 255, 0.48);
+  padding: 0 0 3px;
+  color: var(--cyan);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.recognition-link:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.recognition-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
 @media (min-width: 681px) {
   .recognition-leadership img {
     flex: 1 1 auto;
@@ -2195,6 +2240,10 @@ body.certificates-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .recognition-manee {
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+  }
+
   .speaker-shot-feature,
   .speaker-shot-tall {
     grid-column: span 1;
@@ -2358,6 +2407,20 @@ body.certificates-open {
 
   .recognition-card img {
     min-height: 0;
+  }
+
+  .recognition-manee {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .recognition-manee img {
+    height: min(140vw, 540px);
+  }
+
+  .recognition-manee figcaption {
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 
   .speaker-shot,
