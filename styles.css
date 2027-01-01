@@ -1490,6 +1490,10 @@ body.certificates-open {
   min-height: 502px;
 }
 
+.speaker-shot-kbtg img {
+  object-position: center 38%;
+}
+
 .speaker-shot-tall {
   grid-row: span 2;
   min-height: 502px;
@@ -1563,6 +1567,13 @@ body.certificates-open {
   font-family: "Sora", "Noto Sans Thai", sans-serif;
   font-size: 0.92rem;
   line-height: 1.28;
+}
+
+.speaker-shot figcaption p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
 .timeline-track {
@@ -1965,6 +1976,10 @@ body.certificates-open {
     grid-column: span 1;
     grid-row: span 1;
     min-height: 310px;
+  }
+
+  .training-panel .speaker-shot:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .work-card.large {
